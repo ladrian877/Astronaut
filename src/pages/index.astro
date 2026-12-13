@@ -1,0 +1,58 @@
+---
+import { getImage } from "astro:assets";
+import bg from "../assets/background.png";
+import bgMobile from "../assets/background-mobile.png";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import DotCount from "../components/ui/dot-count";
+import logoSvg from "../assets/logo.svg?raw";
+import "../styles/global.css";
+
+const desktop = await getImage({ src: bg, format: "webp" });
+const mobile = await getImage({ src: bgMobile, format: "webp" });
+
+// El isotipo como marca final del preloader.
+const logoPath = logoSvg.match(/ d="([^"]+)"/)![1];
+const logoViewBox = logoSvg.match(/viewBox="([^"]+)"/)![1].split(/\s+/).map(Number) as [number, number, number, number];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Shape&Code — Innovative design. Powerful development." />
+    <title>Shape&Code — Dream Big, Create More</title>
+  </head>
+  <body>
+    <!-- Preloader: los puntos usan la tipografía del titular (Russo One). Duración en segundos. -->
+    <div class="font-display">
+      <DotCount client:load mark="Shape&Code" markPath={logoPath} markViewBox={logoViewBox} duration={2.4} color="#efefef" ground="#0a0a0a" weight={400} />
+    </div>
+    <main class="relative min-h-screen overflow-hidden">
+      <!-- Móvil (<768px): solo imagen vertical, sin video. Escritorio: imagen de respaldo bajo el video. -->
+      <picture>
+        <source media="(max-width: 767px)" srcset={mobile.src} />
+        <img src={desktop.src} alt="" class="absolute inset-0 h-full w-full object-cover" />
+      </picture>
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+        class="absolute inset-0 h-full w-full object-cover max-md:hidden motion-reduce:hidden"
+      >
+        <!-- 4K desde 1280px; 1080p de 768 a 1279px; en móvil ninguna fuente coincide y no se descarga -->
+        <source src="/bg/background.webm" type="video/webm" media="(min-width: 1280px)" />
+        <source src="/bg/background.mp4" type="video/mp4" media="(min-width: 1280px)" />
+        <source src="/bg/background-1080.webm" type="video/webm" media="(min-width: 768px)" />
+        <source src="/bg/background-1080.mp4" type="video/mp4" media="(min-width: 768px)" />
+      </video>
+      <!-- Móvil: halo claro centrado detrás del texto para separarlo del astronauta -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_28%_at_50%_50%,#efefef_45%,rgb(239_239_239/0.6)_70%,transparent_100%)] md:hidden"></div>
+      <Header />
+      <Hero />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+---
+import Logo from "../assets/logo.svg?raw";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "#services" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header class="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-5 md:px-[4vw] md:py-[2.2vw]">
+  <a href="/" class="flex items-center text-[clamp(1.1rem,1.4vw,1.65rem)]" aria-label="Shape&Code">
+    <span class="block w-[1.9em] text-ink" set:html={Logo} />
+  </a>
+
+  <nav class="hidden lg:block" aria-label="Principal">
+    <ul class="flex items-center text-[clamp(0.8rem,0.92vw,1.05rem)] font-medium">
+      {links.map((l) => (
+        <li class="border-l border-ink/60 px-[1.8vw] first:border-l-0 first:pl-0 last:pr-0 leading-5">
+          <a href={l.href} class="relative cursor-pointer after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-center after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100 focus-visible:after:scale-x-100">{l.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <button type="button" id="cta-create" class="hidden cursor-pointer items-center gap-3 rounded-full border border-white px-5 py-2.5 text-xs font-medium text-white transition-colors hover:border-ink hover:bg-white hover:text-ink md:inline-flex md:text-[clamp(0.8rem,0.92vw,1.05rem)]">
+    Let's Create
+  </button>
+</header>
+
+<script>
+  // Acción del botón: ir a la sección de contacto.
+  document.getElementById("cta-create")?.addEventListener("click", () => {
+    location.hash = "contact";
+  });
+</script>

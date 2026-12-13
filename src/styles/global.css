@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/russo-one";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Russo One", sans-serif;
+  --color-ink: #0a0a0a;
+}
+
+body {
+  @apply bg-[#efefef] font-sans text-ink antialiased;
+}
