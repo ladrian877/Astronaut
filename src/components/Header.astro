@@ -40,7 +40,30 @@ const links = [
         {links.map((l) => (
           <li><a href={l.href} class="block rounded-xl px-4 py-2.5 hover:bg-ink/5" onclick="this.closest('details').open = false">{l.label}</a></li>
         ))}
-        <li class="md:hidden"><a href="#contact" class="mt-1 block rounded-full bg-ink px-4 py-2.5 text-center text-white" onclick="this.closest('details').open = false">Let's Create</a></li>
+        <li class="mt-1 md:hidden" onclick="this.closest('details').open = false">
+          <StarBorder
+            client:visible
+            as="a"
+            href="#contact"
+            className="w-full py-2.5 text-sm"
+            color="#ffffff"
+            trailColor="#ffffff"
+            duration={4}
+            direction="clockwise"
+            stars={1}
+            trailLength={0.3}
+            thickness={1}
+            radius={999}
+            glow={0.6}
+            hover="lap"
+            sparkle={false}
+            clickPulse
+            theme="dark"
+            backgroundColor="#0a0a0a"
+          >
+            Let's Create
+          </StarBorder>
+        </li>
       </ul>
     </nav>
   </details>
