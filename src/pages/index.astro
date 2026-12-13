@@ -30,7 +30,7 @@ const logoViewBox = logoSvg.match(/viewBox="([^"]+)"/)![1].split(/\s+/).map(Numb
     <div class="font-display">
       <DotCount client:load mark="Shape&Code" markPath={logoPath} markViewBox={logoViewBox} duration={2.4} color="#efefef" ground="#0a0a0a" weight={400} />
     </div>
-    <main class="relative min-h-screen overflow-hidden">
+    <main class="relative h-dvh w-full overflow-hidden">
       <!-- Móvil (<768px): solo imagen vertical, sin video. Escritorio: imagen de respaldo bajo el video. -->
       <picture>
         <source media="(max-width: 767px)" srcset={mobile.src} />
