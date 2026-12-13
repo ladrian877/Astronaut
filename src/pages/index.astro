@@ -51,8 +51,6 @@ const logoViewBox = logoSvg.match(/viewBox="([^"]+)"/)![1].split(/\s+/).map(Numb
         <source src="/bg/background-1080.webm" type="video/webm" media="(min-width: 768px)" />
         <source src="/bg/background-1080.mp4" type="video/mp4" media="(min-width: 768px)" />
       </video>
-      <!-- Móvil: halo claro centrado detrás del texto para separarlo del astronauta -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_28%_at_50%_50%,#efefef_45%,rgb(239_239_239/0.6)_70%,transparent_100%)] md:hidden"></div>
       <Header />
       <Hero />
     </main>

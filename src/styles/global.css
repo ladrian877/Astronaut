@@ -9,5 +9,6 @@
 }
 
 body {
-  @apply bg-[#efefef] font-sans text-ink antialiased;
+  /* Flecha normal sobre el texto (sin cursor de texto); enlaces y botones siguen con pointer. */
+  @apply cursor-default bg-[#efefef] font-sans text-ink antialiased;
 }

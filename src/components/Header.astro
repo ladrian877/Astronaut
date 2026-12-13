@@ -1,5 +1,6 @@
 ---
 import Logo from "../assets/logo.svg?raw";
+import StarBorder from "./ui/StarBorder";
 
 const links = [
   { label: "Home", href: "/" },
@@ -25,14 +26,50 @@ const links = [
     </ul>
   </nav>
 
-  <button type="button" id="cta-create" class="hidden cursor-pointer items-center gap-3 rounded-full border border-white px-5 py-2.5 text-xs font-medium text-white transition-colors hover:border-ink hover:bg-white hover:text-ink md:inline-flex md:text-[clamp(0.8rem,0.92vw,1.05rem)]">
-    Let's Create
-  </button>
-</header>
+  <!-- Menú móvil y tablet (<1024px): <details> nativo, sin JS -->
+  <details class="group relative lg:hidden">
+    <summary class="flex size-10 cursor-pointer list-none items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menú">
+      <span class="flex w-[22px] flex-col gap-[5px]">
+        <span class="h-0.5 bg-ink transition-transform group-open:translate-y-[7px] group-open:rotate-45"></span>
+        <span class="h-0.5 bg-ink transition-opacity group-open:opacity-0"></span>
+        <span class="h-0.5 bg-ink transition-transform group-open:-translate-y-[7px] group-open:-rotate-45"></span>
+      </span>
+    </summary>
+    <nav class="absolute right-0 top-12 w-48 rounded-2xl bg-[#efefef]/95 p-2 shadow-lg backdrop-blur" aria-label="Principal móvil">
+      <ul class="flex flex-col text-sm font-medium">
+        {links.map((l) => (
+          <li><a href={l.href} class="block rounded-xl px-4 py-2.5 hover:bg-ink/5" onclick="this.closest('details').open = false">{l.label}</a></li>
+        ))}
+        <li class="md:hidden"><a href="#contact" class="mt-1 block rounded-full bg-ink px-4 py-2.5 text-center text-white" onclick="this.closest('details').open = false">Let's Create</a></li>
+      </ul>
+    </nav>
+  </details>
 
-<script>
-  // Acción del botón: ir a la sección de contacto.
-  document.getElementById("cta-create")?.addEventListener("click", () => {
-    location.hash = "contact";
-  });
-</script>
+  <!-- Prueba de StarBorder: borde blanco sobre el planeta oscuro, enlaza a #contact -->
+  <div class="hidden md:block">
+    <StarBorder
+      client:visible
+      as="a"
+      href="#contact"
+      className="text-[clamp(0.8rem,0.92vw,1.05rem)]"
+      color="#ffffff"
+      trailColor="#ffffff"
+      duration={4}
+      direction="clockwise"
+      stars={1}
+      trailLength={0.3}
+      thickness={1}
+      radius={999}
+      glow={0.6}
+      hover="lap"
+      sparkle={false}
+      clickPulse
+      theme="dark"
+      backgroundColor="transparent"
+      textColor="#ffffff"
+      borderColor="rgba(255, 255, 255, 0.6)"
+    >
+      Let's Create
+    </StarBorder>
+  </div>
+</header>
